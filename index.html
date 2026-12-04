@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CampSite — backcountry campsites, scored and explained</title>
+<title>CampSite: backcountry campsites, scored and explained</title>
 <meta name="description" content="CampSite scores backcountry campsites 0 to 100 from open geospatial data, and tells you why. CIS 454 team project, Syracuse University.">
 <link rel="icon" href="img/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -28,7 +28,7 @@
 
   <p class="eyebrow">CIS 454 · Team 5 · Syracuse University</p>
   <h1>Backcountry campsites, scored and explained.</h1>
-  <p class="lede">Finding a good place to camp is a judgement call. CampSite makes that judgement out loud — scoring any patch of backcountry from 0 to 100 and showing the reason behind every factor, from open data anyone can check.</p>
+  <p class="lede">Scores any patch of backcountry from 0 to 100 and shows the reason behind every factor, from open data anyone can check.</p>
 
   <div class="btnrow">
     <a class="btn" href="REPLACE_WITH_APP_URL">Open the live app</a>
@@ -39,12 +39,12 @@
     <a class="card" href="diagrams.html">
       <span class="k">01</span>
       <h3>The diagrams</h3>
-      <p>Use case, class, sequence and system architecture, full size with the reasoning behind each.</p>
+      <p>Use case, class, sequence and architecture. What we planned, what we built.</p>
     </a>
     <a class="card" href="sdlc.html">
       <span class="k">02</span>
       <h3>The SDLC story</h3>
-      <p>Twelve sprints, stage by stage — what we decided, what we tested, what we'd redo.</p>
+      <p>Twelve sprints, stage by stage. Decisions, testing, and what we would redo.</p>
     </a>
   </div>
 
@@ -54,7 +54,7 @@
   </figure>
 
   <h2>What it does</h2>
-  <p>CampSite ingests four open geospatial sources — campsites, trails, water and public land — into PostGIS, derives terrain facts from USGS elevation data, and runs a weighted scoring model over them. Nine factors, each with a stated reason, each re-weightable by the person using it.</p>
+  <p>Four open geospatial sources go into PostGIS. Terrain facts come from USGS elevation data. A weighted model scores nine factors, each with a stated reason, each re-weightable by the person using it.</p>
 
   <div class="stats">
     <div class="stat"><div class="n">92k</div><div class="l">geospatial features</div></div>
@@ -64,10 +64,10 @@
   </div>
 
   <h2>The team</h2>
-  <p>Davis Stapleton — data pipeline, architecture, PostGIS schema, spatial API<br>
-  Bleron Balidemaj — Docker, database infrastructure, deployment<br>
-  Abdulrahman Shaalan — Django backend, authentication, API endpoints<br>
-  Sahaj Soni — React frontend, MapLibre map</p>
+  <p>Davis Stapleton, data pipeline and spatial API<br>
+  Bleron Balidemaj, Docker and deployment<br>
+  Abdulrahman Shaalan, Django backend and auth<br>
+  Sahaj Soni, React frontend and map</p>
 
 </main>
 
