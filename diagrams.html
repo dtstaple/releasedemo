@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CampSite — design, before and after</title>
-<meta name="description" content="Two semesters of UML for CampSite: what was modelled in the analysis phase, and what the implementation did to it.">
+<title>CampSite — the diagrams</title>
+<meta name="description" content="Use case, class, sequence and system architecture diagrams for CampSite, full size.">
 <link rel="icon" href="img/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Inter:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -24,159 +24,56 @@
   </div>
 </header>
 
-<main class="wrap wide">
+<main class="wrap">
 
-  <p class="eyebrow">Design artefacts</p>
-  <h1>Two semesters of design, before and after.</h1>
-  <p class="lede">CampSite was modelled in full before any of it was built — requirements, use cases, activity flows, structure and classes. Then we implemented it, and the implementation argued back. This page puts the two side by side.</p>
+  <p class="eyebrow">Analysis &amp; design</p>
+  <h1>The diagrams.</h1>
+  <p class="lede">Four views of the same system. Tap any one to open it full size.</p>
 
-  <p>Some of the model survived untouched for a year. Some of it was wrong in a way no amount of modelling would have caught. The interesting part is which was which.</p>
-
-  <!-- ============================================================ -->
-  <div class="section">
-    <p class="eyebrow">Part one</p>
-    <h2>What changed</h2>
-    <p>Two diagrams were redrawn from scratch. Both describe what the system <em>is for</em> rather than how it is arranged — and that is exactly the kind of thing that building something teaches you.</p>
-
-    <h3>Use case diagram</h3>
-    <div class="ba pair">
-      <figure>
-        <span class="tag before">Spring — as analysed</span>
-        <a href="img/before/usecase-v1.jpg"><img src="img/before/usecase-v1.jpg" alt="Original use case diagram showing guest, registered, admin and outfitter actors with use cases for processing payment, reserving and booking activities, managing outfitter listings and sending booking confirmations."></a>
-        <figcaption>Four human actors including an Outfitter, three non-human including a Payment Gateway. The centre of gravity is booking: process payment, reserve and book, manage listings, send confirmation.</figcaption>
-      </figure>
-      <figure>
-        <span class="tag after">Autumn — as built</span>
-        <a href="img/use-case.png"><img src="img/use-case.png" alt="Current use case diagram showing guest user, registered user and admin with use cases for discovering trails, scoring campsites, checking camping legality, planning overnight stops, exporting GPX, tracking a hike live and ingesting data."></a>
-        <figcaption>No outfitters, no payments, no bookings. Discover trails, score campsites, check camping legality, plan overnight stops, track a hike. External actors are now data and sensors, not a payment processor.</figcaption>
-      </figure>
-    </div>
-    <p>The spring model imagined a two-sided marketplace — hikers on one side, outfitters selling guided activities on the other, with the platform taking a commission. Two sprints into implementation it was clear the genuinely hard problem was not the transaction. It was deciding whether a particular patch of ground is a good place to sleep, which is a spatial analysis question and has nothing to do with payments. The marketplace was cut entirely.</p>
-
-    <h3>Class diagram</h3>
-    <div class="ba pair">
-      <figure>
-        <span class="tag before">Spring — as analysed</span>
-        <a href="img/before/classdiagram-v1.jpg"><img src="img/before/classdiagram-v1.jpg" alt="Original class diagram with TrailDiscoveryController, DiscoveryRankingEngine, DiscoveryResult, DiscoveryResultsView, TrailSearchFilter, UserPreferenceProfile, Campsite and Trail."></a>
-        <figcaption>A controller coordinating a filter, a ranking engine and a results view, over a <code>UserPreferenceProfile</code>. The design assumes the hard part is ranking what you already have.</figcaption>
-      </figure>
-      <figure>
-        <span class="tag after">Autumn — as built</span>
-        <a href="img/class-diagram.png"><img src="img/class-diagram.png" alt="Current class diagram with an abstract SourceAdapter and its subclasses, an abstract SourceRecord and its subclasses, and an IngestRun provenance record."></a>
-        <figcaption>An abstract <code>SourceAdapter</code> and an abstract <code>SourceRecord</code>, each with a family of subclasses, and a provenance record. The design assumes the hard part is getting trustworthy data in at all.</figcaption>
-      </figure>
-    </div>
-    <p>Ranking turned out to be the easy half. Four open datasets disagree about what a campsite is, nine percent of the public-land polygons are geometrically invalid, and one source has no stable identifier at all. The shape that solved that is one abstract base per concern with a registry of implementations — which means adding a fifth data source is one new class and no framework change. We proved it by writing eight throwaway adapters against the finished framework; all eight worked first try.</p>
+  <h2>Use case diagram</h2>
+  <p>Who uses CampSite and what they can do with it. A guest can discover trails, preview them in 3D and read campsite details; a registered user adds saved places, overnight planning and live hike tracking; an admin refreshes map data. Three non-human actors matter as much as the people: the elevation and weather services, the phone's GPS, and the external data sources the pipeline ingests from.</p>
+  <figure>
+    <a href="img/use-case.png"><img src="img/use-case.png" alt="Use case diagram showing guest user, registered user and admin actors against the CampSite app system, with use cases for register and login, discover trails, search and filter, view trail with 3D preview, find campsites along a trail, score campsites, check camping legality, view campsite details, plan overnight stops, export GPX, save to profile, track hike live, and refresh map data."></a>
+    <figcaption>Tap to open full size.</figcaption>
+  </figure>
+  <div class="note">
+    <strong>What changed.</strong> Our first pass at this diagram imagined an outfitter marketplace with bookings and payments. Two sprints in it was clear the real problem was spatial analysis, not transactions. The diagram above is the one that survived contact with the data.
   </div>
 
-  <!-- ============================================================ -->
-  <div class="section">
-    <p class="eyebrow">Part two</p>
-    <h2>What survived</h2>
-    <p>Everything below is unchanged from the analysis phase. The pattern is consistent: diagrams describing <em>structure</em> held up, diagrams describing <em>business model</em> did not.</p>
+  <h2>Class diagram</h2>
+  <p>The pipeline is one pattern repeated. An abstract base declares the contract, a registry holds the implementations, and the framework calls them without knowing which one it has. <strong>Adding a data source means writing one class — the framework never changes.</strong> We proved that by writing eight throwaway adapters against it; all eight worked first try.</p>
+  <p>Two levels of inheritance show up here: <code>NhdAdapter</code> is both a child of <code>SourceAdapter</code> and the parent of the flowlines and waterbodies adapters, which differ only in a layer id and how they read a perennial flag.</p>
+  <figure>
+    <a href="img/class-diagram.png"><img src="img/class-diagram.png" alt="UML class diagram showing the abstract SourceAdapter with RidbAdapter and the abstract NhdAdapter beneath it, NhdFlowlinesAdapter and NhdWaterbodiesAdapter beneath that, the abstract SourceRecord with Campsite and WaterFeature beneath it, a creates dependency between the two hierarchies, and an IngestRun provenance record."></a>
+    <figcaption>Tap to open full size.</figcaption>
+  </figure>
+  <p>The same shape appears three more times in the codebase: <code>Analysis</code> with six subclasses for weather, terrain, viewshed and route profiles; <code>Factor</code> with eleven scoring factors; and the Django management commands that drive each batch pipeline.</p>
 
-    <h3>Requirements</h3>
-    <figure>
-      <span class="tag before">Unchanged since spring</span>
-      <a href="img/before/requirements.jpg"><img src="img/before/requirements.jpg" alt="Requirements diagram with functional requirements including GPS and trail data integration, informal and dispersed campsite discovery, skill level and seasonal filtering, and non-functional requirements including cross-platform accessibility, scalability and weekly trail data sync."></a>
-    </figure>
-    <table class="cmp">
-      <tr><th>Requirement</th><th>Outcome</th></tr>
-      <tr><td><strong>REQ015</strong> — GPS &amp; trail data integration</td><td>Shipped. OpenStreetMap via Overpass.</td></tr>
-      <tr><td><strong>REQ029</strong> — Informal and dispersed campsite discovery</td><td>Shipped. OSM campsites and Adirondack lean-tos, with confidence flags.</td></tr>
-      <tr><td><strong>REQ030</strong> — Weekly trail data sync</td><td>Shipped as the ingestion pipeline.</td></tr>
-      <tr><td><strong>REQ016/017</strong> — Seasonal and skill filtering</td><td>Shipped as trail difficulty and Discover filters.</td></tr>
-      <tr><td><strong>REQ021</strong> — Cross-platform accessibility</td><td>Shipped. Phone, tablet and desktop layouts.</td></tr>
-      <tr><td><strong>REQ013/014</strong> — Activity browsing and booking</td><td>Dropped with the marketplace.</td></tr>
-      <tr><td><strong>REQ020</strong> — Outfitter management portal</td><td>Dropped with the marketplace.</td></tr>
-      <tr><td><strong>REQ011/012/022</strong> — AI itinerary generation</td><td>Replaced by a deterministic, explainable scoring model.</td></tr>
-    </table>
-    <div class="note">
-      <span class="h">Worth saying plainly.</span> The requirements we dropped were not dropped because they were difficult. They were dropped because building the rest of the system made them look like the wrong product. That is a result of the design process, not a failure of it.
-    </div>
+  <h2>Sequence diagram — scoring a campsite</h2>
+  <p>What happens between tapping a site and seeing a number. Two parts are worth watching. The <strong>loop</strong> is polymorphism in motion: the engine calls <code>evaluate()</code> once and eleven different classes answer. The <strong>alt</strong> is the architectural decision this project rests on — a saved forecast is reused if it is still fresh, and only a miss reaches out to the weather service.</p>
+  <figure>
+    <a href="img/sequence.png"><img src="img/sequence.png" alt="Sequence diagram with lifelines for the user, map view, score endpoint, scoring engine, water factor, database, weather factor and weather service, showing a loop over scoring factors and an alt fragment branching on whether a saved forecast is still fresh."></a>
+    <figcaption>Tap to open full size.</figcaption>
+  </figure>
 
-    <h3>Structure diagram</h3>
-    <figure>
-      <span class="tag before">Unchanged since spring</span>
-      <a href="img/before/structure.jpg"><img src="img/before/structure.jpg" alt="Four-layer structure diagram showing a frontend layer, an application and backend layer, an AI service layer and a database layer, with external trail and payment APIs."></a>
-      <figcaption>Four layers, communicating downward through defined interfaces. Still four layers today — the AI service layer became terrain analysis and scoring, and the payment gateway went away, but the arrangement held.</figcaption>
-    </figure>
-
-    <h3>Activity diagrams</h3>
-    <p>Seven swimlane flows, drawn before implementation. The lanes — User, Frontend, Backend, Database — are the runtime architecture we ended up with, which is why these aged better than anything else in the model.</p>
-
-    <div class="ba pair">
-      <figure>
-        <span class="tag before">Discover &amp; sync</span>
-        <a href="img/before/act-discover-sync.jpg"><img src="img/before/act-discover-sync.jpg" alt="Activity diagram for discovering trails and syncing data, with lanes for user, frontend, backend, AI trip planner and database."></a>
-        <figcaption>The weekly sync branch of this diagram is, almost line for line, the ingestion pipeline that shipped.</figcaption>
-      </figure>
-      <figure>
-        <span class="tag before">Search &amp; filter</span>
-        <a href="img/before/act-search-filter.jpg"><img src="img/before/act-search-filter.jpg" alt="Activity diagram for searching and filtering activities."></a>
-        <figcaption>Validation, query, broaden-and-retry on no results — the Discover page behaves this way.</figcaption>
-      </figure>
-      <figure>
-        <span class="tag before">View activity details</span>
-        <a href="img/before/act-activity-details.jpg"><img src="img/before/act-activity-details.jpg" alt="Activity diagram for viewing activity details."></a>
-        <figcaption>Became the trail and campsite detail panels.</figcaption>
-      </figure>
-      <figure>
-        <span class="tag before">Generate trip plan</span>
-        <a href="img/before/act-trip-plan.jpg"><img src="img/before/act-trip-plan.jpg" alt="Activity diagram for generating a personalised trip plan."></a>
-        <figcaption>The AI generation step became deterministic auto-planning of overnight stops.</figcaption>
-      </figure>
-      <figure>
-        <span class="tag before">View / edit itinerary</span>
-        <a href="img/before/act-itinerary.jpg"><img src="img/before/act-itinerary.jpg" alt="Activity diagram for viewing and editing an itinerary."></a>
-        <figcaption>Survived as saved trip plans and shareable links.</figcaption>
-      </figure>
-      <figure>
-        <span class="tag before">Reserve &amp; book</span>
-        <a href="img/before/act-booking.jpg"><img src="img/before/act-booking.jpg" alt="Activity diagram for reserving and booking an activity through a payment gateway."></a>
-        <figcaption>Never built. Kept here because it is honest evidence of where the project started.</figcaption>
-      </figure>
-    </div>
-
-    <figure>
-      <span class="tag before">Outfitter management</span>
-      <a href="img/before/act-outfitter.jpg"><img src="img/before/act-outfitter.jpg" alt="Activity diagram for outfitter listing management with admin review."></a>
-      <figcaption>The other half of the marketplace that was cut. Fully modelled, never implemented.</figcaption>
-    </figure>
-  </div>
-
-  <!-- ============================================================ -->
-  <div class="section">
-    <p class="eyebrow">Part three</p>
-    <h2>New this semester</h2>
-    <p>Two diagrams that did not exist in the analysis phase, because neither question came up until there was running code to ask it of.</p>
-
-    <h3>Sequence — scoring a campsite</h3>
-    <figure>
-      <span class="tag new">New</span>
-      <a href="img/sequence.png"><img src="img/sequence.png" alt="Sequence diagram with lifelines for user, map view, score endpoint, scoring engine, water factor, database, weather factor and weather service, with a loop over factors and an alt fragment on cache freshness."></a>
-      <figcaption>The <code>loop</code> is polymorphism running: one call to <code>evaluate()</code>, eleven different classes answering. The <code>alt</code> is the caching decision — a saved forecast is reused if it is fresh, and only a miss reaches the network.</figcaption>
-    </figure>
-
-    <h3>System architecture</h3>
-    <figure>
-      <span class="tag new">New</span>
-      <a href="img/architecture.png"><img src="img/architecture.png" alt="System architecture showing open data sources and a weather service outside a Docker boundary containing batch pipelines, a PostGIS database and a Django backend, serving a map app."></a>
-      <figcaption>Four batch pipelines write to one database; the backend reads from it. The dashed return path is the rule that keeps this from being a data warehouse — compute the answer, store the answer, discard the raw data.</figcaption>
-    </figure>
-  </div>
+  <h2>System architecture</h2>
+  <p>Collect, store, serve, show. Four batch pipelines write to one PostGIS database — ingestion, terrain, routing graph and enrichment — each a single command. The backend reads from it, and the one thing it fetches live is weather.</p>
+  <p>The dashed line underneath is the decision that keeps this from being a data warehouse: <strong>when an analysis has to compute something, the answer is written back and the raw data is thrown away.</strong> Elevation rasters are gigabytes. The slope at one campsite is a number.</p>
+  <figure>
+    <a href="img/architecture.png"><img src="img/architecture.png" alt="System architecture diagram with open data sources and a weather service outside a Docker boundary containing batch pipelines, a PostGIS database and a Django backend, serving a React map app used by a person."></a>
+    <figcaption>Tap to open full size.</figcaption>
+  </figure>
 
   <div class="btnrow">
     <a class="btn" href="REPLACE_WITH_APP_URL">Open the live app</a>
-    <a class="btn ghost" href="sdlc.html">How we built it</a>
+    <a class="btn ghost" href="sdlc.html">The SDLC story</a>
   </div>
 
 </main>
 
 <footer>
-  <div class="wrap wide">
-    <a href="index.html">Back to the start</a> · <a href="sdlc.html">The SDLC story</a><br>
-    Diagrams produced in Visual Paradigm. CIS 454, Syracuse University.
+  <div class="wrap">
+    <a href="index.html">Back to the start</a> · <a href="sdlc.html">The SDLC story</a>
   </div>
 </footer>
 
