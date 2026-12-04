@@ -4,12 +4,64 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CampSite: how we built it</title>
-<meta name="description" content="Twelve sprints, the lifecycle stages behind them, and what we would do differently.">
+<meta name="description" content="Twelve one-week sprints, real velocity numbers, and the lifecycle stages behind CampSite. CIS 454, Syracuse University.">
 <link rel="icon" href="img/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
 <link rel="stylesheet" href="style.css">
+<style>
+  /* velocity chart */
+  .vel { margin: 26px 0 10px; }
+  .vel .row {
+    display: grid;
+    grid-template-columns: 62px 1fr 38px;
+    align-items: center;
+    gap: 10px;
+    padding: 3px 0;
+  }
+  .vel .sp { font-size: 13.5px; color: var(--muted); }
+  .vel .track { display: block; background: var(--panel); border-radius: 3px; height: 19px; }
+  .vel .fill { display: block; background: #7E9668; height: 100%; border-radius: 3px; min-width: 2px; }
+  .vel .row.live .fill { background: transparent; border: 1.5px dashed var(--accent-soft); }
+  .vel .v { font-size: 14px; color: var(--ink); font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
+  .vel .row.live .v { color: var(--muted); font-weight: 400; }
+  .vel .key { font-size: 13.5px; color: var(--muted); margin-top: 14px; display: flex; flex-wrap: wrap; gap: 16px; }
+  .vel .key span { display: flex; align-items: center; gap: 7px; }
+  .vel .key i { width: 14px; height: 11px; border-radius: 2px; display: block; }
+  .vel .key i.a { background: #7E9668; }
+  .vel .key i.b { border: 1.5px dashed var(--accent-soft); box-sizing: border-box; }
+
+  /* two-column fix list */
+  .fix { background: var(--panel); border-radius: 5px; padding: 18px 22px; margin: 22px 0; }
+  .fix .lbl { font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
+  .fix h4 { font-family: var(--serif); font-size: 19px; font-weight: 600; color: var(--ink); margin: 5px 0 9px; }
+  .fix p:last-child { margin-bottom: 0; }
+
+  /* ci pipeline */
+  .pipe { margin: 24px 0 10px; }
+  .pipe .st {
+    background: var(--panel); border: 1px solid var(--rule);
+    border-radius: 6px; padding: 14px 18px;
+  }
+  .pipe .st .n { font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
+  .pipe .st .t { font-family: var(--serif); font-size: 18px; font-weight: 600; color: var(--ink); margin: 3px 0 0; }
+  .pipe .st ul { margin: 8px 0 0; padding-left: 18px; font-size: 15.5px; }
+  .pipe .st li { margin-bottom: 3px; }
+  .pipe .arrow { text-align: center; color: var(--accent-soft); font-size: 20px; line-height: 1; padding: 7px 0; }
+  .pipe .par { display: grid; gap: 12px; }
+  .pipe .par .st { background: #fff; }
+  .pipe .gate { border-color: var(--accent-soft); border-width: 2px; }
+  @media (min-width: 620px) { .pipe .par { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+
+  .why { border-left: 3px solid var(--accent-soft); padding-left: 16px; margin: 16px 0 0; }
+  .why .lbl { font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); display: block; margin-bottom: 4px; }
+  .why p { margin: 0; font-size: 16.5px; }
+
+  /* plain-English note under a table row */
+  .cmp tr.has-note td { border-bottom: 0; padding-bottom: 4px; }
+  .cmp tr.note td { font-size: 14.5px; line-height: 1.5; color: var(--muted); padding-top: 0; width: auto; }
+</style>
 </head>
 <body>
 
@@ -26,70 +78,235 @@
 
 <main class="wrap">
 
-  <p class="eyebrow">The SDLC story</p>
-  <h1>How we built it.</h1>
-  <p class="lede">Twelve one-week sprints, four people, and the decisions that shaped each stage.</p>
+  <p class="eyebrow">How we built it</p>
+  <h1>Twelve sprints.</h1>
+  <p class="lede">One-week sprints, Tuesday to Tuesday, from September to December. Every number below comes from our Jira board.</p>
 
-  <div class="stage">
-    <p class="num">STAGE 01</p>
-    <h2>Requirements &amp; analysis</h2>
-    <p>[ Your words here. What you set out to build, and how the use case diagram changed once you saw the data. ]</p>
-    <figure>
-      <a href="img/use-case.png"><img src="img/use-case.png" alt="Use case diagram."></a>
-    </figure>
+  <!-- ============================================================ -->
+  <div class="section">
+    <h2>How we worked</h2>
+    <p>Scrum, with a one-week sprint instead of the usual two. A short sprint meant a plan could only be wrong for seven days.</p>
+    <p>The Scrum Master rotated every sprint, so all four of us ran planning, stand-up, review and retrospective more than once. Each sprint closed with a written report and opened with a planning session the same afternoon.</p>
+    <p>Every piece of work started as a Jira story with written acceptance criteria. Branches were named after the story key, so any commit traces back to the story that asked for it, and any story shows the pull request that closed it.</p>
   </div>
 
-  <div class="stage">
-    <p class="num">STAGE 02</p>
-    <h2>Design</h2>
-    <p>[ Your words here. The adapter pattern, persisting derived data instead of raw rasters. ]</p>
-    <figure>
-      <a href="img/class-diagram.png"><img src="img/class-diagram.png" alt="Class diagram."></a>
-    </figure>
-    <figure>
-      <a href="img/architecture.png"><img src="img/architecture.png" alt="System architecture."></a>
-    </figure>
-  </div>
+  <!-- ============================================================ -->
+  <div class="section">
+    <h2>The numbers</h2>
+    <p>Story points completed per sprint, straight off the board.</p>
 
-  <div class="stage">
-    <p class="num">STAGE 03</p>
-    <h2>Implementation</h2>
-    <p>[ Your words here. ]</p>
-    <figure>
-      <img src="img/timeline.png" alt="Twelve week sprint timeline.">
-    </figure>
-    <figure>
-      <img src="img/features.png" alt="What CampSite does.">
-    </figure>
-  </div>
-
-  <div class="stage">
-    <p class="num">STAGE 04</p>
-    <h2>Testing</h2>
-    <p>[ Your words here. ]</p>
-    <div class="stats">
-      <div class="stat"><div class="n">1,565</div><div class="l">backend tests</div></div>
-      <div class="stat"><div class="n">302</div><div class="l">frontend tests</div></div>
-      <div class="stat"><div class="n">94.5%</div><div class="l">coverage</div></div>
-      <div class="stat"><div class="n">12</div><div class="l">sprints</div></div>
+    <div class="vel">
+      <div class="row"><span class="sp">Sprint 1</span><span class="track"><span class="fill" style="width:16.3%"></span></span><span class="v">16</span></div>
+      <div class="row"><span class="sp">Sprint 2</span><span class="track"><span class="fill" style="width:40.8%"></span></span><span class="v">40</span></div>
+      <div class="row"><span class="sp">Sprint 3</span><span class="track"><span class="fill" style="width:43.9%"></span></span><span class="v">43</span></div>
+      <div class="row"><span class="sp">Sprint 4</span><span class="track"><span class="fill" style="width:93.9%"></span></span><span class="v">92</span></div>
+      <div class="row"><span class="sp">Sprint 5</span><span class="track"><span class="fill" style="width:100%"></span></span><span class="v">98</span></div>
+      <div class="row"><span class="sp">Sprint 6</span><span class="track"><span class="fill" style="width:30.6%"></span></span><span class="v">30</span></div>
+      <div class="row"><span class="sp">Sprint 7</span><span class="track"><span class="fill" style="width:50%"></span></span><span class="v">49</span></div>
+      <div class="row"><span class="sp">Sprint 8</span><span class="track"><span class="fill" style="width:23.5%"></span></span><span class="v">23</span></div>
+      <div class="row"><span class="sp">Sprint 9</span><span class="track"><span class="fill" style="width:31.6%"></span></span><span class="v">31</span></div>
+      <div class="row"><span class="sp">Sprint 10</span><span class="track"><span class="fill" style="width:25.5%"></span></span><span class="v">25</span></div>
+      <div class="row live"><span class="sp">Sprint 12</span><span class="track"><span class="fill" style="width:53.1%"></span></span><span class="v">52</span></div>
+      <div class="key">
+        <span><i class="a"></i> completed</span>
+        <span><i class="b"></i> committed, in progress</span>
+      </div>
     </div>
-    <figure>
-      <a href="img/sequence.png"><img src="img/sequence.png" alt="Sequence diagram."></a>
-    </figure>
+
+    <div class="stats">
+      <div class="stat"><div class="n">129</div><div class="l">stories completed</div></div>
+      <div class="stat"><div class="n">450</div><div class="l">story points</div></div>
+      <div class="stat"><div class="n">45</div><div class="l">average per sprint</div></div>
+      <div class="stat"><div class="n">94.5%</div><div class="l">code coverage</div></div>
+    </div>
+
+    <h3>Reading the chart</h3>
+    <p>Sprints 4 and 5 are the scoring engine and the map going in at once. That pace was not sustainable, and the drop afterwards is not a slump. It is the point where the team stopped taking on more than a week could hold.</p>
+    <p>Sprint 12 is the release sprint. It carries 52 points against an average of 45 because it holds the demo, the poster and the final report on top of the last of the feature work.</p>
   </div>
 
-  <div class="stage">
-    <p class="num">STAGE 05</p>
-    <h2>Deployment</h2>
-    <p>[ Your words here. Docker, CI gate, production deploy in Sprint 9. ]</p>
+  <!-- ============================================================ -->
+  <div class="section">
+    <h2>The lifecycle, stage by stage</h2>
+    <p>Six stages, what each one actually involved, and what it was for.</p>
+
+    <div class="stage">
+      <p class="num">STAGE 01</p>
+      <h2>Requirements and analysis</h2>
+      <p>A full semester of analysis came first: requirements, use cases, activity diagrams, a structure diagram. Thirty numbered requirements, split functional and non-functional.</p>
+      <p>Most of it held. The use case diagram did not, because it described a broader product than the one worth building. Revising it in week one was cheaper than discovering it in week eight.</p>
+      <div class="why">
+        <span class="lbl">Why it mattered</span>
+        <p>Written requirements gave us something to check finished work against. A story was done when it met its acceptance criteria, not when it felt done.</p>
+      </div>
+    </div>
+
+    <div class="stage">
+      <p class="num">STAGE 02</p>
+      <h2>Design</h2>
+      <p>Four abstract base classes, one per concern: data sources, stored records, analyses, and scoring factors. A new data source is a new subclass and a registry entry. Nothing else changes.</p>
+      <p>The other design decision was what to keep. Elevation data runs to gigabytes. The slope at one campsite is a number. We compute the answer, store the answer, and discard the raw file.</p>
+      <div class="why">
+        <span class="lbl">Why it mattered</span>
+        <p>Both choices were made before the code existed, and both were still holding twelve sprints later. Design is what stops week nine from being a rewrite.</p>
+      </div>
+      <figure>
+        <a href="img/architecture.png"><img src="img/architecture.png" alt="System architecture: open data sources feeding batch pipelines, a PostGIS database and a Django backend inside a Docker boundary."></a>
+      </figure>
+    </div>
+
+    <div class="stage">
+      <p class="num">STAGE 03</p>
+      <h2>Implementation</h2>
+      <p>Twelve sprints, four people, one branch per story. Pull requests needed a review from someone who did not write the code.</p>
+      <p>Work was grouped into phases rather than treated as twelve equal weeks: foundations, then the scoring engine, then terrain analysis, then release.</p>
+      <div class="why">
+        <span class="lbl">Why it mattered</span>
+        <p>Review caught problems while they were still one file wide. It also meant no part of the system had only one person who understood it.</p>
+      </div>
+      <figure>
+        <img src="img/timeline.png" alt="Twelve sprints grouped into four phases: foundations, scoring, terrain, release.">
+      </figure>
+    </div>
+
+    <div class="stage">
+      <p class="num">STAGE 04</p>
+      <h2>Testing</h2>
+      <p>1,882 automated tests. The backend suite runs against a real PostGIS database rather than mocks, because most of what goes wrong here is spatial, and a mock will happily hand back a campsite in the middle of a lake.</p>
+
+      <table class="cmp">
+        <tr><th>Measure</th><th>Figure</th></tr>
+        <tr class="has-note"><td>Backend tests run in CI</td><td>1,565 (1,575 collected, 10 need live services and are skipped)</td></tr>
+        <tr class="note"><td colspan="2">The server-side suite runs on every push. The ten tests that depend on external services are skipped in CI so a third-party outage cannot block a merge.</td></tr>
+        <tr class="has-note"><td>Frontend tests</td><td>317, across 52 files</td></tr>
+        <tr class="note"><td colspan="2">Covers the client: components, map interactions and the score breakdown, verified independently of the backend.</td></tr>
+        <tr class="has-note"><td>Coverage</td><td>94.51%, lines and branches</td></tr>
+        <tr class="note"><td colspan="2">The share of backend code exercised by the suite, counting each side of every conditional, not just each line.</td></tr>
+        <tr class="has-note"><td>Minimum allowed</td><td>93%, set in <code>pyproject.toml</code>. Below it, the build fails</td></tr>
+        <tr class="note"><td colspan="2">A hard floor enforced in CI. Untested code that pulls coverage below it is rejected automatically.</td></tr>
+        <tr class="has-note"><td>Excluded from coverage</td><td>Migrations, the tests themselves, the virtualenv</td></tr>
+        <tr class="note"><td colspan="2">Generated migrations, third-party packages and the test files are left out, so the figure measures application code alone.</td></tr>
+        <tr class="has-note"><td>Backend runtime</td><td>3 min 17 s, against a real database</td></tr>
+        <tr class="note"><td colspan="2">Slower than a mocked suite by design: queries run against PostGIS, so spatial errors surface in testing rather than production.</td></tr>
+        <tr class="has-note"><td>Frontend runtime</td><td>1.5 s</td></tr>
+        <tr class="note"><td colspan="2">Fast enough to run on every save during development, not only in CI.</td></tr>
+      </table>
+
+      <h3>What the tests actually check</h3>
+      <p>Three different jobs, and they fail in different ways.</p>
+      <p><strong>The code is right.</strong> A scoring factor given known inputs returns a known number. Each of the eleven factors is tested on its own, and the shared base class is tested once for all of them.</p>
+      <p><strong>The data is coherent.</strong> Four open sources disagree about what a campsite is, and 9% of the public land polygons arrived with invalid geometry. Tests assert on the ingested data itself, not just the code that ingested it. This is the category that caught the most real problems.</p>
+      <p><strong>The API answers correctly.</strong> Endpoint tests hit the real database and check the shape and content of what comes back, including the cases where a campsite has no terrain data yet.</p>
+
+      <h3>What runs before anything merges</h3>
+      <p>One workflow, <code>ci.yml</code>, on every push and every pull request.</p>
+
+      <div class="pipe">
+        <div class="st">
+          <p class="n">Trigger</p>
+          <p class="t">Push, or open a pull request</p>
+        </div>
+        <div class="arrow">&darr;</div>
+        <div class="par">
+          <div class="st">
+            <p class="n">Job</p>
+            <p class="t">quality</p>
+            <ul>
+              <li>Python 3.12</li>
+              <li><code>ruff</code> lint</li>
+              <li>1,565 pytest tests</li>
+              <li>Coverage must clear 93%</li>
+              <li>Runs against a real <code>postgis:16-3.4</code> container</li>
+            </ul>
+          </div>
+          <div class="st">
+            <p class="n">Job</p>
+            <p class="t">frontend</p>
+            <ul>
+              <li>317 tests</li>
+              <li>Node's built-in test runner</li>
+              <li>Build must succeed</li>
+            </ul>
+          </div>
+        </div>
+        <div class="arrow">&darr;</div>
+        <div class="st gate">
+          <p class="n">Merge gate</p>
+          <p class="t">All four, or it does not merge</p>
+          <ul>
+            <li><strong>quality</strong> green</li>
+            <li><strong>frontend</strong> green</li>
+            <li>One approving review, dismissed if new commits land</li>
+            <li>Branch up to date with main. Force-push and deletion blocked</li>
+          </ul>
+        </div>
+        <div class="arrow">&darr;</div>
+        <div class="st">
+          <p class="n">On merge to main</p>
+          <p class="t">Deploy</p>
+          <ul>
+            <li>Runs only after both jobs pass</li>
+            <li>Only on a push to main, never on a pull request</li>
+            <li>Triggers the Render deploy hooks</li>
+          </ul>
+        </div>
+      </div>
+
+      <p>The two jobs run at the same time, so a pull request gets its answer in about three and a half minutes rather than five.</p>
+
+      <div class="why">
+        <span class="lbl">Why it mattered</span>
+        <p>Coverage is not the point. The point is that four people could change shared code every week and find out in three minutes if they broke something, instead of finding out at the demo.</p>
+      </div>
+      <figure>
+        <a href="img/sequence.png"><img src="img/sequence.png" alt="Sequence diagram for scoring a campsite, with a loop over factors and an alt fragment on cache freshness."></a>
+      </figure>
+    </div>
+
+    <div class="stage">
+      <p class="num">STAGE 05</p>
+      <h2>Deployment</h2>
+      <p>The database ran in Docker from Sprint 1, so every machine had the same PostGIS version from the start. The app went to production in Sprint 9 and has been redeployed from the main branch ever since.</p>
+      <p>Secrets live in environment files that are never committed. The repository holds an example file with the keys and no values.</p>
+      <div class="why">
+        <span class="lbl">Why it mattered</span>
+        <p>Deploying in Sprint 9 rather than Sprint 12 meant the deployment problems were found in Sprint 9, with three sprints left to fix them.</p>
+      </div>
+    </div>
+
+    <div class="stage">
+      <p class="num">STAGE 06</p>
+      <h2>Review and maintenance</h2>
+      <p>Every sprint ended with a review and a retrospective, both written up and submitted. The retrospective is where the process problems below were found.</p>
+      <p>Maintenance started before release. Data sources change, so ingestion runs on a schedule and records where every row came from and when.</p>
+      <div class="why">
+        <span class="lbl">Why it mattered</span>
+        <p>A retrospective only helps if the next sprint changes.</p>
+      </div>
+    </div>
   </div>
 
-  <div class="stage">
-    <p class="num">STAGE 06</p>
-    <h2>What we'd do differently</h2>
-    <p>[ Your words here. ]</p>
+  <!-- ============================================================ -->
+  <div class="section">
+    <h2>What went wrong</h2>
+
+    <div class="fix">
+      <p class="lbl">Problem</p>
+      <h4>Merges overwrote work on the main branch</h4>
+      <p>Early on, branches were sometimes merged before the checks had finished, and a few conflicts were resolved the wrong way. Committed work went missing from the main branch, and because nothing failed outright, it took a while to notice.</p>
+      <p class="lbl" style="margin-top:16px">What fixed it</p>
+      <p>The main branch was locked down. Pull requests now need passing checks and an approving review before they can merge, and the branch has to be current with main. It has not happened since.</p>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <div class="section">
+    <h2>What we would do differently</h2>
+    <p><strong>Lock the main branch in Sprint 1.</strong> We added the rule after it cost us work. It costs nothing to add on day one.</p>
+    <p><strong>Spread the big sprints.</strong> Ninety points in a week worked once. The sprints that held together were the ones nearer forty.</p>
+
     <figure>
-      <img src="img/next-steps.png" alt="What's next for CampSite.">
+      <img src="img/next-steps.png" alt="What is next for CampSite: western pilot, international regions, land cover from satellite imagery, offline maps.">
     </figure>
   </div>
 
@@ -102,7 +319,8 @@
 
 <footer>
   <div class="wrap">
-    <a href="index.html">Back to the start</a> · <a href="diagrams.html">The diagrams</a>
+    <a href="index.html">Back to the start</a> &middot; <a href="diagrams.html">Before and after</a><br>
+    Sprint figures taken from the project Jira board, December 2026.
   </div>
 </footer>
 
