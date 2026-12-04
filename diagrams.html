@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CampSite — the diagrams</title>
+<meta name="description" content="Use case, class, sequence and system architecture diagrams for CampSite, full size.">
+<link rel="icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <img src="img/logo.png" alt="">
+    <a class="brand" href="index.html">CampSite</a>
+    <nav>
+      <a href="diagrams.html" aria-current="page">Diagrams</a>
+      <a href="sdlc.html">SDLC</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <p class="eyebrow">Analysis &amp; design</p>
+  <h1>The diagrams.</h1>
+  <p class="lede">Four views of the same system. Tap any one to open it full size.</p>
+
+  <h2>Use case diagram</h2>
+  <p>Who uses CampSite and what they can do with it. A guest can discover trails, preview them in 3D and read campsite details; a registered user adds saved places, overnight planning and live hike tracking; an admin refreshes map data. Three non-human actors matter as much as the people: the elevation and weather services, the phone's GPS, and the external data sources the pipeline ingests from.</p>
+  <figure>
+    <a href="img/use-case.png"><img src="img/use-case.png" alt="Use case diagram showing guest user, registered user and admin actors against the CampSite app system, with use cases for register and login, discover trails, search and filter, view trail with 3D preview, find campsites along a trail, score campsites, check camping legality, view campsite details, plan overnight stops, export GPX, save to profile, track hike live, and refresh map data."></a>
+    <figcaption>Tap to open full size.</figcaption>
+  </figure>
+  <div class="note">
+    <strong>What changed.</strong> Our first pass at this diagram imagined an outfitter marketplace with bookings and payments. Two sprints in it was clear the real problem was spatial analysis, not transactions. The diagram above is the one that survived contact with the data.
+  </div>
+
+  <h2>Class diagram</h2>
+  <p>The pipeline is one pattern repeated. An abstract base declares the contract, a registry holds the implementations, and the framework calls them without knowing which one it has. <strong>Adding a data source means writing one class — the framework never changes.</strong> We proved that by writing eight throwaway adapters against it; all eight worked first try.</p>
+  <p>Two levels of inheritance show up here: <code>NhdAdapter</code> is both a child of <code>SourceAdapter</code> and the parent of the flowlines and waterbodies adapters, which differ only in a layer id and how they read a perennial flag.</p>
+  <figure>
+    <a href="img/class-diagram.png"><img src="img/class-diagram.png" alt="UML class diagram showing the abstract SourceAdapter with RidbAdapter and the abstract NhdAdapter beneath it, NhdFlowlinesAdapter and NhdWaterbodiesAdapter beneath that, the abstract SourceRecord with Campsite and WaterFeature beneath it, a creates dependency between the two hierarchies, and an IngestRun provenance record."></a>
+    <figcaption>Tap to open full size.</figcaption>
+  </figure>
+  <p>The same shape appears three more times in the codebase: <code>Analysis</code> with six subclasses for weather, terrain, viewshed and route profiles; <code>Factor</code> with eleven scoring factors; and the Django management commands that drive each batch pipeline.</p>
+
+  <h2>Sequence diagram — scoring a campsite</h2>
+  <p>What happens between tapping a site and seeing a number. Two parts are worth watching. The <strong>loop</strong> is polymorphism in motion: the engine calls <code>evaluate()</code> once and eleven different classes answer. The <strong>alt</strong> is the architectural decision this project rests on — a saved forecast is reused if it is still fresh, and only a miss reaches out to the weather service.</p>
+  <figure>
+    <a href="img/sequence.png"><img src="img/sequence.png" alt="Sequence diagram with lifelines for the user, map view, score endpoint, scoring engine, water factor, database, weather factor and weather service, showing a loop over scoring factors and an alt fragment branching on whether a saved forecast is still fresh."></a>
+    <figcaption>Tap to open full size.</figcaption>
+  </figure>
+
+  <h2>System architecture</h2>
+  <p>Collect, store, serve, show. Four batch pipelines write to one PostGIS database — ingestion, terrain, routing graph and enrichment — each a single command. The backend reads from it, and the one thing it fetches live is weather.</p>
+  <p>The dashed line underneath is the decision that keeps this from being a data warehouse: <strong>when an analysis has to compute something, the answer is written back and the raw data is thrown away.</strong> Elevation rasters are gigabytes. The slope at one campsite is a number.</p>
+  <figure>
+    <a href="img/architecture.png"><img src="img/architecture.png" alt="System architecture diagram with open data sources and a weather service outside a Docker boundary containing batch pipelines, a PostGIS database and a Django backend, serving a React map app used by a person."></a>
+    <figcaption>Tap to open full size.</figcaption>
+  </figure>
+
+  <div class="btnrow">
+    <a class="btn" href="REPLACE_WITH_APP_URL">Open the live app</a>
+    <a class="btn ghost" href="sdlc.html">The SDLC story</a>
+  </div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="index.html">Back to the start</a> · <a href="sdlc.html">The SDLC story</a>
+  </div>
+</footer>
+
+</body>
+</html>
