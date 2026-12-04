@@ -57,10 +57,6 @@
   .why { border-left: 3px solid var(--accent-soft); padding-left: 16px; margin: 16px 0 0; }
   .why .lbl { font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); display: block; margin-bottom: 4px; }
   .why p { margin: 0; font-size: 16.5px; }
-
-  /* plain-English note under a table row */
-  .cmp tr.has-note td { border-bottom: 0; padding-bottom: 4px; }
-  .cmp tr.note td { font-size: 14.5px; line-height: 1.5; color: var(--muted); padding-top: 0; width: auto; }
 </style>
 </head>
 <body>
@@ -176,20 +172,13 @@
 
       <table class="cmp">
         <tr><th>Measure</th><th>Figure</th></tr>
-        <tr class="has-note"><td>Backend tests run in CI</td><td>1,565 (1,575 collected, 10 need live services and are skipped)</td></tr>
-        <tr class="note"><td colspan="2">The server-side suite runs on every push. The ten tests that depend on external services are skipped in CI so a third-party outage cannot block a merge.</td></tr>
-        <tr class="has-note"><td>Frontend tests</td><td>317, across 52 files</td></tr>
-        <tr class="note"><td colspan="2">Covers the client: components, map interactions and the score breakdown, verified independently of the backend.</td></tr>
-        <tr class="has-note"><td>Coverage</td><td>94.51%, lines and branches</td></tr>
-        <tr class="note"><td colspan="2">The share of backend code exercised by the suite, counting each side of every conditional, not just each line.</td></tr>
-        <tr class="has-note"><td>Minimum allowed</td><td>93%, set in <code>pyproject.toml</code>. Below it, the build fails</td></tr>
-        <tr class="note"><td colspan="2">A hard floor enforced in CI. Untested code that pulls coverage below it is rejected automatically.</td></tr>
-        <tr class="has-note"><td>Excluded from coverage</td><td>Migrations, the tests themselves, the virtualenv</td></tr>
-        <tr class="note"><td colspan="2">Generated migrations, third-party packages and the test files are left out, so the figure measures application code alone.</td></tr>
-        <tr class="has-note"><td>Backend runtime</td><td>3 min 17 s, against a real database</td></tr>
-        <tr class="note"><td colspan="2">Slower than a mocked suite by design: queries run against PostGIS, so spatial errors surface in testing rather than production.</td></tr>
-        <tr class="has-note"><td>Frontend runtime</td><td>1.5 s</td></tr>
-        <tr class="note"><td colspan="2">Fast enough to run on every save during development, not only in CI.</td></tr>
+        <tr><td>Backend tests run in CI</td><td>1,565 (1,575 collected, 10 need live services and are skipped)</td></tr>
+        <tr><td>Frontend tests</td><td>317, across 52 files</td></tr>
+        <tr><td>Coverage</td><td>94.51%, lines and branches</td></tr>
+        <tr><td>Minimum allowed</td><td>93%, set in <code>pyproject.toml</code>. Below it, the build fails</td></tr>
+        <tr><td>Excluded from coverage</td><td>Migrations, the tests themselves, the virtualenv</td></tr>
+        <tr><td>Backend runtime</td><td>3 min 17 s, against a real database</td></tr>
+        <tr><td>Frontend runtime</td><td>1.5 s</td></tr>
       </table>
 
       <h3>What the tests actually check</h3>
@@ -281,7 +270,7 @@
       <p>Maintenance started before release. Data sources change, so ingestion runs on a schedule and records where every row came from and when.</p>
       <div class="why">
         <span class="lbl">Why it mattered</span>
-        <p>A retrospective only helps if the next sprint changes.</p>
+        <p>A retrospective only helps if the next sprint changes. Ours mostly did not, until we stopped writing down intentions and started checking them out loud.</p>
       </div>
     </div>
   </div>
@@ -292,10 +281,19 @@
 
     <div class="fix">
       <p class="lbl">Problem</p>
-      <h4>Merges overwrote work on the main branch</h4>
-      <p>Early on, branches were sometimes merged before the checks had finished, and a few conflicts were resolved the wrong way. Committed work went missing from the main branch, and because nothing failed outright, it took a while to notice.</p>
+      <h4>Everything landed on the last day</h4>
+      <p>Commits clustered on the last day of the sprint instead of spreading across the week. It came up in seven retrospectives in a row, from Sprint 4 to Sprint 10.</p>
+      <p>The action item was always the same: open a draft pull request in the first two days. We wrote that down six sprints running and it never happened.</p>
       <p class="lbl" style="margin-top:16px">What fixed it</p>
-      <p>The main branch was locked down. Pull requests now need passing checks and an approving review before they can merge, and the branch has to be current with main. It has not happened since.</p>
+      <p>Writing it down was the problem. It changed when the Scrum Master started reading out who had a draft pull request open at stand-up. By Sprint 9 everyone had two stories started on day one.</p>
+    </div>
+
+    <div class="fix">
+      <p class="lbl">Problem</p>
+      <h4>Two merges quietly deleted a teammate's work</h4>
+      <p>Early on, branches were merged before the checks finished. Twice, a conflict was resolved the wrong way and committed work disappeared from the main branch. Nobody noticed for days, because nothing failed.</p>
+      <p class="lbl" style="margin-top:16px">What fixed it</p>
+      <p>The main branch was locked. A pull request now needs both check runs green and one approving review before it can merge, the branch has to be up to date with main first, and force-pushing to main is blocked. It has not happened since.</p>
     </div>
   </div>
 
@@ -303,6 +301,7 @@
   <div class="section">
     <h2>What we would do differently</h2>
     <p><strong>Lock the main branch in Sprint 1.</strong> We added the rule after it cost us work. It costs nothing to add on day one.</p>
+    <p><strong>Make retrospective actions checkable.</strong> An action nobody can verify at stand-up is a wish.</p>
     <p><strong>Spread the big sprints.</strong> Ninety points in a week worked once. The sprints that held together were the ones nearer forty.</p>
 
     <figure>
@@ -311,7 +310,7 @@
   </div>
 
   <div class="btnrow">
-    <a class="btn" href="REPLACE_WITH_APP_URL">Open the live app</a>
+    <a class="btn" href="demo.html">Open the live app</a>
     <a class="btn ghost" href="diagrams.html">The diagrams</a>
   </div>
 

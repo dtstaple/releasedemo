@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CampSite: live demo</title>
+<meta name="description" content="Open the live CampSite application.">
+<link rel="icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<link rel="stylesheet" href="style.css">
+<style>
+  .launch { text-align: center; padding: 20px 0 10px; }
+  .launch img.mark { width: 76px; height: 76px; border-radius: 16px; margin: 0 auto 22px; display: block; }
+  .launch .btn { font-size: 18px; padding: 16px 34px; }
+  .warm {
+    background: var(--panel); border-radius: 5px;
+    padding: 15px 20px; margin: 26px auto 0; max-width: 460px;
+    font-size: 15.5px; color: var(--muted); text-align: left;
+  }
+  .warm strong { color: var(--ink); }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <img src="img/logo.png" alt="">
+    <a class="brand" href="index.html">CampSite</a>
+    <nav>
+      <a href="diagrams.html">Diagrams</a>
+      <a href="sdlc.html">SDLC</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="launch">
+    <img class="mark" src="img/logo.png" alt="">
+    <h1>CampSite, live.</h1>
+    <p class="lede">Backcountry campsites scored 0 to 100 from open data, with the reasoning behind every factor.</p>
+
+    <!-- ===================================================== -->
+    <!-- EDIT THIS ONE LINE WHEN THE APP URL CHANGES.          -->
+    <!-- This is the only place the app URL appears.           -->
+    <!-- ===================================================== -->
+    <p><a class="btn" id="go" href="https://REPLACE-WITH-APP-URL" target="_blank" rel="noopener">Open the app</a></p>
+
+    <div class="warm">
+      <strong>First load can take up to a minute.</strong> The demo runs on a free server that
+      sleeps when nobody is using it. Once it is awake it stays quick. If the page looks blank,
+      give it a moment rather than reloading.
+    </div>
+
+    <p style="margin-top:30px">
+      <a href="index.html">About the project</a> &middot;
+      <a href="diagrams.html">Diagrams</a> &middot;
+      <a href="sdlc.html">How we built it</a>
+    </p>
+  </div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    CampSite &middot; CIS 454 Software Implementation &middot; Syracuse University, Fall 2026
+  </div>
+</footer>
+
+</body>
+</html>
